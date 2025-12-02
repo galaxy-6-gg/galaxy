@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>多功能小工具工具箱</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background: #f5f5f5;
+    }
+    h1 { text-align: center; }
+    .tool {
+        background: white;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    textarea, input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        font-size: 16px;
+    }
+    button {
+        margin-top: 10px;
+        padding: 8px 12px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<h1>多功能小工具工具箱</h1>
+
+<!-- 記事本 -->
+<div class="tool">
+    <h2>📝 小記事本</h2>
+    <textarea id="note" rows="5"></textarea>
+    <button onclick="saveNote()">儲存記事</button>
+</div>
+
+<!-- 計算機 -->
+<div class="tool">
+    <h2>🧮 簡易計算機</h2>
+    <input id="calcInput" placeholder="例如：3+5*2" />
+    <button onclick="calculate()">計算</button>
+    <p id="calcResult"></p>
+</div>
+
+<!-- 待辦清單 -->
+<div class="tool">
+    <h2>📌 待辦清單</h2>
+    <input id="todoInput" placeholder="輸入待辦事項..." />
+    <button onclick="addTodo()">加入</button>
+    <ul id="todoList"></ul>
+</div>
+
+<!-- 文字轉換 -->
+<div class="tool">
+    <h2>🔤 文字大小寫轉換</h2>
+    <textarea id="textConvert" rows="3"></textarea>
+    <button onclick="convertUpper()">轉大寫</button>
+    <button onclick="convertLower()">轉小寫</button>
+</div>
+
+<!-- 隨機抽選 -->
+<div class="tool">
+    <h2>🎲 隨機抽選器</h2>
+    <textarea id="randomInput" rows="3" placeholder="一行一個選項"></textarea>
+    <button onclick="pickRandom()">抽一個！</button>
+    <p id="randomResult"></p>
+</div>
+
+<script>
+// 記事本儲存
+function saveNote() {
+    localStorage.setItem("note", document.getElementById("note").value);
+    alert("已儲存！");
+}
+document.getElementById("note").value = localStorage.getItem("note") || "";
+
+// 計算機
+function calculate() {
+    try {
+        let result = eval(document.getElementById("calcInput").value);
+        document.getElementById("calcResult").textContent = "結果：" + result;
+    } catch {
+        document.getElementById("calcResult").textContent = "錯誤的算式！";
+    }
+}
+
+// 待辦清單
+function addTodo() {
+    let text = document.getElementById("todoInput").value;
+    if (!text) return;
+
+    let li = document.createElement("li");
+    li.textContent = text;
+    li.onclick = () => li.remove();
+    document.getElementById("todoList").appendChild(li);
+    document.getElementById("todoInput").value = "";
+}
+
+// 大小寫轉換
+function convertUpper() {
+    let box = document.getElementById("textConvert");
+    box.value = box.value.toUpperCase();
+}
+function convertLower() {
+    let box = document.getElementById("textConvert");
+    box.value = box.value.toLowerCase();
+}
+
+// 隨機抽選
+function pickRandom() {
+    let list = document.getElementById("randomInput").value.trim().split("\n");
+    if (list.length === 0) return;
+    let pick = list[Math.floor(Math.random() * list.length)];
+    document.getElementById("randomResult").textContent = "抽到：" + pick;
+}
+</script>
+
+</body>
+</html>
